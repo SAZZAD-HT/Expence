@@ -6,11 +6,11 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SERVICE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY
 const MASTER_KEY = process.env.MASTER_ENCRYPTION_KEY
 
-const SEED_EMAIL = 'sazzadaiub1@gmail.com'
-const SEED_PASSWORD = 'Sazzad@Secure123'
-const SEED_SESSION_KEY = 'sazzad-secret-2026'
+const SEED_EMAIL = process.env.SEED_EMAIL
+const SEED_PASSWORD = process.env.SEED_PASSWORD
+const SEED_SESSION_KEY = process.env.SEED_SESSION_KEY
 
-if (!SUPABASE_URL || !SERVICE_KEY || !MASTER_KEY) {
+if (!SUPABASE_URL || !SERVICE_KEY || !MASTER_KEY || !SEED_EMAIL || !SEED_PASSWORD || !SEED_SESSION_KEY) {
   console.error('Missing env vars. Run with: node --env-file=.env.local scripts/seed.mjs')
   process.exit(1)
 }
@@ -157,11 +157,7 @@ async function main() {
   await ensureProfile(userId)
   await wipeUserData(userId)
   await seed(userId)
-  console.log('\nDone. Login credentials:')
-  console.log(`  Email:       ${SEED_EMAIL}`)
-  console.log(`  Password:    ${SEED_PASSWORD}`)
-  console.log(`  Session key: ${SEED_SESSION_KEY}`)
-  console.log(`  Access code: earlyaccess2026`)
+  console.log(`\nDone. Log in as ${SEED_EMAIL} with SEED_PASSWORD and SEED_SESSION_KEY from your env file.`)
 }
 
 main()
